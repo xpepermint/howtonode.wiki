@@ -19,4 +19,5 @@ node_modules
 bower_components
 log
 tmp
+cache
 ```
