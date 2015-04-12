@@ -1,5 +1,3 @@
-# NodeJS: Project Initialization
-
 Create app directory.
 
 ```
