@@ -2,17 +2,23 @@
 
 Create app directory.
 
-'' mkdir myapp
-'' cd myapp
+```
+mkdir myapp
+cd myapp
+```
 
 Initialize the project by generating `package.json` file.
 
-'' npm init .
+```
+npm init .
+```
 
-Create `.gitignore` with content.
+Create `.gitignore` with content below.
 
-'' .DS_Store
-'' node_modules
-'' bower_components
-'' log
-'' tmp
+```
+.DS_Store
+node_modules
+bower_components
+log
+tmp
+```
