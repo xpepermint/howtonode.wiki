@@ -108,3 +108,4 @@ export default React.createClass({
 });
 ```
 
+You can now run the as `npm run server`.
