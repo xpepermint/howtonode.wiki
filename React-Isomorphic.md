@@ -49,6 +49,22 @@ export default function(req, res, next) {
 };
 ```
 
+Create main view file `./views/index.js`.
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <title>React Isomorphic Server Side Rendering Example</title>
+  </head>
+  <body>
+    <div id="react-main-mount">
+      <%- html %>
+    </div>
+  </body>
+</html>
+```
+
 Create app routes file `./components/routes.js`.
 
 ```js
