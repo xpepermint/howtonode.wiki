@@ -1,7 +1,7 @@
 Install dependencies.
 
 ```
-npm i -g babel
+npm i -g babel nodemon
 npm i --save express react react-router ejs
 ```
 
