@@ -1,0 +1,110 @@
+0. Install dependencies.
+
+```
+npm i -g babel
+npm i --save express react react-router ejs
+```
+
+1. Open `package.json` and define a new executable script.
+
+```js
+  "scripts": {
+    "server": "nodemon --exec babel-node --stage 0 -- index.js",
+    ...
+  },
+```
+
+2. Create main `./index.js` file and write a simple express app.
+
+```js
+import express from 'express';
+
+var app = express();
+
+app.use(express.static(__dirname+'/public'));
+app.set('views', __dirname+'/views');
+app.set('view engine', 'ejs');
+
+app.get('*', require('./components/server'));
+
+app.listen(4444);
+```
+
+3. Create react server rendering middleware `./components/server.js`.
+
+```js
+import React from 'react';
+import Router from 'react-router';
+
+let routes = require('./routes');
+
+export default function(req, res, next) {
+
+  Router.run(routes, req.path, function (Handler, state) {
+
+    let html = React.renderToString(<Handler/>);
+    res.render('index', { html });
+
+  });
+};
+```
+
+4. Create app routes file `./components/routes.js`.
+
+```js
+import React from 'react';
+import Router, {Route} from 'react-router';
+
+import App from './App';
+import About from './About';
+import Features from './Features';
+
+export default (
+  <Route handler={App}>
+    <Route name="about" handler={About}/>
+    <Route name="features" handler={Features}/>
+  </Route>
+);
+```
+
+5. Define app components.
+
+```js
+// App.js
+import React from 'react';
+import {RouteHandler} from 'react-router';
+
+export default React.createClass({
+  render: function () {
+    return (
+      <div>
+        App
+        <RouteHandler/>
+      </div>
+    );
+  }
+});
+```
+
+```js
+// ./components/About.js
+import React from 'react';
+
+export default React.createClass({
+  render: function () {
+    return <div>About</div>;
+  }
+});
+```
+
+```js
+// ./components/Features.js
+import React from 'react';
+
+export default React.createClass({
+  render: function () {
+    return <div>Features</div>;
+  }
+});
+```
+
