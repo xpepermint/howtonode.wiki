@@ -90,8 +90,8 @@ Define app components.
 import React from 'react';
 import {RouteHandler} from 'react-router';
 
-export default React.createClass({
-  render: function () {
+class App extends React.Component {
+  render() {
     return (
       <div>
         App
@@ -99,29 +99,35 @@ export default React.createClass({
       </div>
     );
   }
-});
+}
+
+export default App;
 ```
 
 ```js
 // ./components/About.js
 import React from 'react';
 
-export default React.createClass({
-  render: function () {
+class About extends React.Component {
+  render() {
     return <div>About</div>;
   }
-});
+}
+
+export default About;
 ```
 
 ```js
 // ./components/Features.js
 import React from 'react';
 
-export default React.createClass({
-  render: function () {
+class Features extends React.Component {
+  render() {
     return <div>Features</div>;
   }
-});
+}
+
+export default Features
 ```
 
 You can now run the as `npm run server`.
