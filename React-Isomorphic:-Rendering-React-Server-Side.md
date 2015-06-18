@@ -130,4 +130,4 @@ class Features extends React.Component {
 export default Features
 ```
 
-You can now run the as `npm run server`.
+You can now run the as `npm run server` and navigate to `http://localhost:4444/`.
