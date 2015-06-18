@@ -49,7 +49,7 @@ export default function(req, res, next) {
 };
 ```
 
-Create main view file `./views/index.js`.
+Create main view file `./views/index.ejs`.
 
 ```html
 <!doctype html>
