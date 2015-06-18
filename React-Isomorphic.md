@@ -1,11 +1,11 @@
-0. Install dependencies.
+Install dependencies.
 
 ```
 npm i -g babel
 npm i --save express react react-router ejs
 ```
 
-1. Open `package.json` and define a new executable script.
+Open `package.json` and define a new executable script.
 
 ```js
   "scripts": {
@@ -14,7 +14,7 @@ npm i --save express react react-router ejs
   },
 ```
 
-2. Create main `./index.js` file and write a simple express app.
+Create main `./index.js` file and write a simple express app.
 
 ```js
 import express from 'express';
@@ -30,7 +30,7 @@ app.get('*', require('./components/server'));
 app.listen(4444);
 ```
 
-3. Create react server rendering middleware `./components/server.js`.
+Create react server rendering middleware `./components/server.js`.
 
 ```js
 import React from 'react';
@@ -49,7 +49,7 @@ export default function(req, res, next) {
 };
 ```
 
-4. Create app routes file `./components/routes.js`.
+Create app routes file `./components/routes.js`.
 
 ```js
 import React from 'react';
@@ -67,7 +67,7 @@ export default (
 );
 ```
 
-5. Define app components.
+Define app components.
 
 ```js
 // App.js
