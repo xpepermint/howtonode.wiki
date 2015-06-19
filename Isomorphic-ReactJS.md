@@ -301,6 +301,47 @@ class LocationStore {
 export default alt.createStore(LocationStore, 'LocationStore');
 ```
 
+Edit `./app/components/Locations.js`.
+
+```js
+import React from 'react';
+import LocationStore from '../stores/LocationStore';
+
+class Locations extends React.Component {
+
+  constructor() {
+    super();
+    this.state = LocationStore.getState();
+  }
+
+  componentDidMount() {
+    LocationStore.listen(this.onChange);
+  }
+
+  componentWillUnmount() {
+    LocationStore.unlisten(this.onChange);
+  }
+
+  onChange(state) {
+    this.setState(state);
+  }
+
+  render() {
+    return (
+      <ul>
+        {this.state.locations.map((location) => {
+          return (
+            <li>{location.name}</li>
+          );
+        })}
+      </ul>
+    );
+  }
+}
+
+export default Locations;
+```
+
 # Libraries
 
 * [fetch](https://github.com/github/fetch): Ajax data loader.
