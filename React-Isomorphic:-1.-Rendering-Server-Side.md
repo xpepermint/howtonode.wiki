@@ -1,11 +1,11 @@
-Install dependencies.
+Install all the dependencies.
 
 ```
-npm i -g babel nodemon
-npm i --save express react react-router ejs
+npm i -g nodemon babel
+npm i --save express react react-router@1.0.0-beta2 ejs
 ```
 
-Open `package.json` and define a new executable script.
+Open `package.json` and configure a new executable script that will run the server.
 
 ```js
   "scripts": {
@@ -25,77 +25,65 @@ app.use(express.static(__dirname+'/public'));
 app.set('views', __dirname+'/views');
 app.set('view engine', 'ejs');
 
-app.get('*', require('./components/server'));
+app.get('*', require('./app/server'));
 
 app.listen(4444);
 ```
 
-Create react server rendering middleware `./components/server.js`.
+Create react middleware `./app/server.js` which will render react on server.
 
 ```js
 import React from 'react';
 import Router from 'react-router';
+import Location from 'react-router/lib/Location';
 
 let routes = require('./routes');
 
-export default function(req, res, next) {
+export default (req, res) => {
+  let location = new Location(req.path, req.query);
 
-  Router.run(routes, req.path, function (Handler, state) {
-
-    let html = React.renderToString(<Handler/>);
+  Router.run(routes, location, (error, state, transition) => {
+    var html = React.renderToString(<Router {...state}/>);
     res.render('index', { html });
-
   });
 };
 ```
 
-Create main view file `./views/index.ejs`.
-
-```html
-<!doctype html>
-<html>
-  <head>
-    <title>React Isomorphic Server Side Rendering Example</title>
-  </head>
-  <body>
-    <div id="react-main-mount">
-      <%- html %>
-    </div>
-  </body>
-</html>
-```
-
-Create app routes file `./components/routes.js`.
+Create react routes file `./app/routes.js`.
 
 ```js
 import React from 'react';
 import Router, {Route} from 'react-router';
 
-import App from './App';
-import About from './About';
-import Features from './Features';
+import App from './components/App';
+import About from './components/About';
+import Features from './components/Features';
 
 export default (
-  <Route handler={App}>
-    <Route name="about" handler={About}/>
-    <Route name="features" handler={Features}/>
+  <Route path="/" component={App}>
+    <Route path="about" component={About}/>
+    <Route path="features" component={Features}/>
   </Route>
 );
 ```
 
-Define app components.
+Create components that we defined earlier in the routes file.
 
 ```js
-// App.js
+// ./app/components/App.js
 import React from 'react';
-import {RouteHandler} from 'react-router';
+import {RouteHandler, Link} from 'react-router';
 
 class App extends React.Component {
   render() {
     return (
       <div>
-        App
-        <RouteHandler/>
+        <ul>
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/about">About</Link></li>
+          <li><Link to="/features">Features</Link></li>
+        </ul>
+        {this.props.children}
       </div>
     );
   }
@@ -105,7 +93,7 @@ export default App;
 ```
 
 ```js
-// ./components/About.js
+// ./app/components/About.js
 import React from 'react';
 
 class About extends React.Component {
@@ -118,7 +106,7 @@ export default About;
 ```
 
 ```js
-// ./components/Features.js
+// ./app/components/Features.js
 import React from 'react';
 
 class Features extends React.Component {
@@ -129,5 +117,21 @@ class Features extends React.Component {
 
 export default Features
 ```
+
+Create main view file `./views/index.ejs`.
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <title>React App</title>
+  </head>
+  <body>
+    <div id="app"><%- html %></div>
+  </body>
+</html>
+```
+
+**IMPORTANT:** It's important to create `./public/favicon.ico` file becuase our app handles all requests as react paths. Browser will always require a favicon.
 
 You can now run the as `npm run server` and navigate to `http://localhost:4444/`.
