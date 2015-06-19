@@ -229,3 +229,16 @@ Change the `./views/index.ejs` file by adding bundles.
   </body>
 </html>
 ```
+
+Open `./index.js` and integrate webpack.
+
+```js
+...
+import assets from 'express-hash-webpack';
+...
+app.use(assets({
+  hashPath: './public/assets',
+  assetTemplate: 'http://localhost:4445[path][name][hash][ext]'
+}));
+...
+```
