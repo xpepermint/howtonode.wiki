@@ -143,7 +143,7 @@ You can now run the as `npm run server` and navigate to `http://localhost:4444/`
 Install dependencies.
 
 ```
-npm install --save-dev webpack webpack-dev-server
+npm install --save-dev webpack webpack-dev-server minimist compression-webpack-plugin hash-webpack-plugin extract-text-webpack-plugin react-hot-loader babel-loader style-loader css-loader stylus-loader 
 ```
 
 Open `./package.json` file and define scripts for running webpack actions.
