@@ -171,6 +171,8 @@ import routes from './routes';
 React.render(<Router history={new BrowserHistory} children={routes}/>, document.getElementById('app'));
 ```
 
+Create `./app/styles/index.styl` file where we will put stylesheets.
+
 Create webpack configuration file `./webpack.config.js`.
 
 ```js
