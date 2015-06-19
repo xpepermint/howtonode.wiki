@@ -242,3 +242,7 @@ app.use(assets({
 }));
 ...
 ```
+
+# Libraries
+
+* [react-intl](http://formatjs.io/react/): Internationalization
