@@ -21,7 +21,7 @@ Create main `./index.js` file and write a simple express app.
 ```js
 import express from 'express';
 
-var app = express();
+let app = express();
 
 app.use(express.static(__dirname+'/public'));
 app.set('views', __dirname+'/views');
@@ -45,7 +45,7 @@ export default (req, res) => {
   let location = new Location(req.path, req.query);
 
   Router.run(routes, location, (error, state, transition) => {
-    var html = React.renderToString(<Router {...state}/>);
+    let html = React.renderToString(<Router {...state}/>);
     res.render('index', { html });
   });
 };
@@ -59,12 +59,12 @@ import Router, {Route} from 'react-router';
 
 import App from './components/App';
 import About from './components/About';
-import Features from './components/Features';
+import Locations from './components/Locations';
 
 export default (
   <Route path="/" component={App}>
     <Route path="about" component={About}/>
-    <Route path="features" component={Features}/>
+    <Route path="locations" component={Locations}/>
   </Route>
 );
 ```
@@ -83,7 +83,7 @@ class App extends React.Component {
         <ul>
           <li><Link to="/">Home</Link></li>
           <li><Link to="/about">About</Link></li>
-          <li><Link to="/features">Features</Link></li>
+          <li><Link to="/locations">Locations</Link></li>
         </ul>
         {this.props.children}
       </div>
@@ -108,16 +108,16 @@ export default About;
 ```
 
 ```js
-// ./app/components/Features.js
+// ./app/components/Locations.js
 import React from 'react';
 
-class Features extends React.Component {
+class Locations extends React.Component {
   render() {
-    return <div>Features</div>;
+    return <div>Locations</div>;
   }
 }
 
-export default Features
+export default Locations
 ```
 
 Create main view file `./views/index.ejs`.
@@ -243,6 +243,65 @@ app.use(assets({
 ...
 ```
 
+# Flux
+
+We'll use [alt](http://alt.js.org) package which works well with isomorphic react applications.
+
+```
+npm i --save alt
+```
+
+Create main file `./app/alt.js`.
+
+```js
+import Alt from 'alt';
+
+let alt = new Alt();
+
+export default alt;
+```
+
+Create action class `./app/actions/LocationActions.js`.
+
+```js
+import alt from '../alt';
+
+class LocationActions {
+  updateLocations(locations) {
+    this.dispatch(locations);
+  }
+}
+
+export default alt.createActions(LocationActions);
+```
+
+Create store class `./app/stores/LocationStore.js`.
+
+```js
+import alt from '../alt';
+import LocationActions from '../actions/LocationActions';
+
+class LocationStore {
+  constructor() {
+    this.locations = [
+      {name: 'Ljubljana'},
+      {name: 'Kranj'}
+    ];
+
+    this.bindListeners({
+      handleUpdateLocations: LocationActions.UPDATE_LOCATIONS
+    });
+  }
+
+  handleUpdateLocations(locations) {
+    this.locations = locations;
+  }
+}
+
+export default alt.createStore(LocationStore, 'LocationStore');
+```
+
 # Libraries
 
+* [fetch](https://github.com/github/fetch): Ajax data loader.
 * [react-intl](http://formatjs.io/react/): Internationalization
