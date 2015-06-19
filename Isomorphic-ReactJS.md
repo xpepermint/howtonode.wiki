@@ -1,3 +1,5 @@
+# Server Side
+
 Install all the dependencies.
 
 ```
@@ -135,3 +137,25 @@ Create main view file `./views/index.ejs`.
 **IMPORTANT:** It's important to create `./public/favicon.ico` file becuase our app handles all requests as react paths. Browser will always require a favicon.
 
 You can now run the as `npm run server` and navigate to `http://localhost:4444/`.
+
+# Client Side 
+
+Install dependencies.
+
+```
+npm install -g webpack
+npm install --save 
+```
+
+Create main file `./app/client.js`.
+
+```js
+import React from 'react';
+import Router from 'react-router';
+import BrowserHistory from 'react-router/lib/BrowserHistory';
+import routes from './routes';
+
+React.render(<Router history={new BrowserHistory} children={routes}/>, document.getElementById('app'));
+```
+
+Configure `webpack`.
