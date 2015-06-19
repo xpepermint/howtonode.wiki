@@ -222,7 +222,6 @@ Change the `./views/index.ejs` file by adding bundles.
   </head>
   <body>
     <div id="app"><%- html %></div>
-    <i class="icon-video"></i>
     <script src="<%- assetPath('bundle.js') %>" type="text/javascript" async></script>
   </body>
 </html>
