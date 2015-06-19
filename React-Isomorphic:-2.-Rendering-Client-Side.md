@@ -1,0 +1,1 @@
+Now that the server side is rendering let's connect the client.
