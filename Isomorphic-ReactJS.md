@@ -3,15 +3,15 @@
 Install all the dependencies.
 
 ```
-npm i -g nodemon babel
-npm i --save express react react-router@1.0.0-beta2 ejs
+npm i --save-dev nodemon
+npm i --save babel express react react-router@1.0.0-beta2 ejs
 ```
 
 Open `package.json` and configure a new executable script that will run the server.
 
 ```js
   "scripts": {
-    "server": "nodemon --exec babel-node --stage 0 -- index.js",
+    "server": "./node_modules/.bin/nodemon --exec ./node_modules/.bin/babel-node --stage 0 -- index.js",
     ...
   },
 ```
@@ -143,13 +143,25 @@ You can now run the as `npm run server` and navigate to `http://localhost:4444/`
 Install dependencies.
 
 ```
-npm install -g webpack
-npm install --save 
+npm install --save-dev webpack webpack-dev-server
+```
+
+Open `./package.json` file and define scripts for running webpack actions.
+
+```
+  "scripts": {
+    ...
+    "webpack:build": "./node_modules/.bin/webpack",
+    "webpack:server": "./node_modules/.bin/webpack-dev-server --inline --devtool eval --progress --colors --hot --port 4445 --host 127.0.0.1 --content-base public/assets/",
+     ...
+  }
 ```
 
 Create main file `./app/client.js`.
 
 ```js
+require('./styles/index.styl');
+
 import React from 'react';
 import Router from 'react-router';
 import BrowserHistory from 'react-router/lib/BrowserHistory';
@@ -158,4 +170,60 @@ import routes from './routes';
 React.render(<Router history={new BrowserHistory} children={routes}/>, document.getElementById('app'));
 ```
 
-Configure `webpack`.
+Create webpack configuration file `./webpack.config.js`.
+
+```js
+var path = require('path');
+var argv = require('minimist')(process.argv.slice(2));
+var webpack = require('webpack');
+var CompressionPlugin = require('compression-webpack-plugin');
+var HashPlugin = require('hash-webpack-plugin');
+var ExtractTextPlugin = require('extract-text-webpack-plugin');
+
+var config = {
+  entry: {
+    bundle: path.resolve(__dirname, 'app/client.js')
+  },
+  output: {
+    path: path.resolve(__dirname, 'public/assets'),
+    filename: '[name].[hash].js',
+    publicPath: 'http://' + (argv.host || 'localhost') + ':' + (argv.port || 8080) + '/',
+  },
+  module: {
+    loaders: [
+      {test: /\.js(x)?$/, loaders: ['react-hot', 'babel'], exclude: /node_modules/},
+      {test: /\.js$/, loader: 'babel-loader', exclude: /node_modules/},
+      {test: /\.json$/, loaders: ['json']},
+      {test: /\.css$/, loader: ExtractTextPlugin.extract('style-loader', 'css-loader')},
+      {test: /\.styl$/, loader: ExtractTextPlugin.extract('style-loader', 'css-loader!stylus-loader')},
+    ]
+  },
+  plugins: [
+    new webpack.NoErrorsPlugin(),
+    new webpack.optimize.UglifyJsPlugin(),
+    new webpack.optimize.DedupePlugin(),
+    new CompressionPlugin(),
+    new HashPlugin({path: path.resolve(__dirname, 'public/assets') }),
+    new ExtractTextPlugin('[name].[hash].css')
+  ]
+};
+
+module.exports = config;
+```
+
+Change the `./views/index.ejs` file by adding bundles.
+
+```html
+<!doctype html>
+<html>
+  <head>
+    <title>React App</title>
+    <link href="<%- assetPath('bundle.css') %>" media="all" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div id="app"><%- html %></div>
+    <i class="icon-video"></i>
+    <script src="<%- assetPath('bundle.js') %>" type="text/javascript" async></script>
+  </body>
+</html>
+```
