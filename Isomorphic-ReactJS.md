@@ -248,7 +248,13 @@ app.use(assets({
 We'll use [alt](http://alt.js.org) package which works well with isomorphic react applications.
 
 ```
-npm i --save alt
+npm i --save alt fetch
+```
+
+We will update `Locations` component which will fetch data from server. Put sample data to `./public/locations.json`. 
+
+```json
+[{ "name": "Ljubljana" }, { "name": "Maribor" }]
 ```
 
 Create main file `./app/alt.js`.
