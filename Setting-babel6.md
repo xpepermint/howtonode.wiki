@@ -1,5 +1,3 @@
-# babel install
-
 1. Install the required packages.
 
 ```
