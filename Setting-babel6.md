@@ -12,7 +12,7 @@ npm install --save-dev nodemon
 
 ```
 "babel": {
-  "presets": ["es2015"]
+  "presets": ["es2015","stage-0"]
 },
 "scripts": {
   "clear": "rm -Rf dist",
@@ -23,5 +23,16 @@ npm install --save-dev nodemon
 },
 ```
 
+3. Write the main `src/index.js` file.
 
+```js
+'use strict';
+
+async function print() {
+  let a = await Promise.resolve('Yes');
+  return a;
+}
+
+export default print;
+```
 
