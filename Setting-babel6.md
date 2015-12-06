@@ -1,19 +1,24 @@
 1. Install the required packages.
 
 ```
-npm install --save-dev babel-cli
-npm install --save-dev babel-core
-npm install --save-dev babel-polyfill
-npm install --save-dev babel-preset-es2015
-npm install --save-dev nodemon
+npm install --save-dev babel-cli babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0
 ```
 
-2. Open `./packages.json` file and add the properties below.
+2. Create `.babelrc` and add configuration.
 
 ```
-"babel": {
-  "presets": ["es2015","stage-0"]
-},
+{
+  "presets": [
+    "es2015",
+    "stage-0"
+  ],
+  "plugins": ["transform-runtime"]
+}
+```
+
+3. Open `./packages.json` file and define scripts.
+
+```
 "scripts": {
   "clear": "rm -Rf dist",
   "prebuild": "mkdir -p dist",
@@ -23,7 +28,7 @@ npm install --save-dev nodemon
 },
 ```
 
-3. Write the main `src/index.js` file.
+4. Write the main `src/index.js` file.
 
 ```js
 'use strict';
