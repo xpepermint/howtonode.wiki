@@ -1,10 +1,10 @@
-1. Install the required packages.
+Install the required packages.
 
 ```
 npm install --save-dev babel-cli babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0
 ```
 
-2. Create `.babelrc` and add configuration.
+Create `.babelrc` and add configuration.
 
 ```
 {
@@ -16,7 +16,7 @@ npm install --save-dev babel-cli babel-core babel-plugin-transform-runtime babel
 }
 ```
 
-3. Open `./packages.json` file and define scripts.
+Open `./packages.json` file and define scripts.
 
 ```
 "scripts": {
@@ -28,7 +28,7 @@ npm install --save-dev babel-cli babel-core babel-plugin-transform-runtime babel
 },
 ```
 
-4. Write the main `src/index.js` file.
+Write the main `src/index.js` file.
 
 ```js
 'use strict';
