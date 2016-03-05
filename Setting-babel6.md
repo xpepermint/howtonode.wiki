@@ -1,7 +1,8 @@
 Install the required packages.
 
 ```
-npm install --save-dev babel-cli babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0
+npm i --save-dev concurrently
+npm i --save-dev babel-cli babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0
 ```
 
 Create `.babelrc` and add configuration.
@@ -20,12 +21,13 @@ Open `./packages.json` file and define scripts.
 
 ```
 "scripts": {
-  "clear": "rm -Rf dist",
-  "prebuild": "mkdir -p dist",
-  "build": "babel src/index.js -o dist/index.js",
-  "dev": "babel-node src/index.js",
-  "start": "node dist/index.js"
-},
+  "build:init": "mkdir -p build",
+  "build:clear": "rm -Rf build",
+  "build:setup": "npm run build:clear; npm run build:init",
+  "build:watch": "babel src/index.js -o build/index.js -w",
+  "build": "babel src/index.js -o build/index.js",
+  "start": "node build/index.js",
+  "start:dev": "npm run build:setup; npm run build; concurrently \"npm run build:watch\" \"nodemon --watch build\""},
 ```
 
 Write the main `src/index.js` file.
