@@ -40,3 +40,4 @@ delayed().then(res => {
 });
 ```
 
+Run `npm run start:dev` to start developing.
