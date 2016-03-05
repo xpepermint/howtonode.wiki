@@ -22,8 +22,8 @@ Open `./packages.json` file and modify variables as shown below.
     "build:init": "mkdir -p build",
     "build:clear": "rm -Rf build",
     "build:setup": "npm run build:clear; npm run build:init",
-    "build:watch": "babel src/index.js -o build/index.js -w",
-    "build": "babel src/index.js -o build/index.js",
+    "build:watch": "babel src -d build -w",
+    "build": "babel src -d build",
     "start:dev": "npm run build:setup; npm run build; concurrently \"npm run build:watch\" \"nodemon -w build\"",
     "start": "node build/index.js",
 }
