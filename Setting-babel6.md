@@ -31,13 +31,14 @@ Open `./packages.json` file and define scripts.
 Write the main `src/index.js` file.
 
 ```js
-'use strict';
-
-async function print() {
-  let a = await Promise.resolve('Yes');
-  return a;
+async function delayed() {
+  return 1;
 }
 
-export default print;
+delayed().then(res => {
+  console.log(res);
+}).catch(err => {
+  console.log(err);
+});
 ```
 
