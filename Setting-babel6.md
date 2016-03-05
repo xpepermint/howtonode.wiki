@@ -34,7 +34,7 @@ Write the main `src/index.js` file.
 
 ```js
 async function delayed() {
-  return 1;
+  return 'Hello World!';
 }
 
 delayed().then(res => {
