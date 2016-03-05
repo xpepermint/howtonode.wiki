@@ -26,8 +26,8 @@ Open `./packages.json` file and define scripts.
   "build:setup": "npm run build:clear; npm run build:init",
   "build:watch": "babel src/index.js -o build/index.js -w",
   "build": "babel src/index.js -o build/index.js",
+  "start:dev": "npm run build:setup; npm run build; concurrently \"npm run build:watch\" \"nodemon -w build\"",
   "start": "node build/index.js",
-  "start:dev": "npm run build:setup; npm run build; concurrently \"npm run build:watch\" \"nodemon --watch build\""},
 ```
 
 Write the main `src/index.js` file.
