@@ -2,18 +2,14 @@ Install the required packages.
 
 ```
 npm i --save-dev concurrently
-npm i --save-dev babel-cli babel-core babel-plugin-transform-runtime babel-preset-es2015 babel-preset-stage-0
+npm i --save-dev babel-cli babel-preset-node5
 ```
 
 Create `.babelrc` and add configuration.
 
 ```
 {
-  "presets": [
-    "es2015",
-    "stage-0"
-  ],
-  "plugins": ["transform-runtime"]
+  "presets": ["node5"]
 }
 ```
 
