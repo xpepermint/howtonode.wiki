@@ -40,4 +40,6 @@ delayed().then(res => {
 });
 ```
 
+Add `build` directory to the `.gitignore` file.
+
 Run `npm run start:dev` to start developing.
