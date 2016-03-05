@@ -13,9 +13,10 @@ Create `.babelrc` and add configuration.
 }
 ```
 
-Open `./packages.json` file and define scripts.
+Open `./packages.json` file and modify it as shown below.
 
 ```
+"main": "build/index.js",
 "scripts": {
   "build:init": "mkdir -p build",
   "build:clear": "rm -Rf build",
