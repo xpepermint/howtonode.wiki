@@ -33,6 +33,8 @@ Open `package.json` and add scripts.
 
 Add `typings` and `build` directories to the `.gitignore` file.
 
+To add a node type definition run `typings install node --save --ambient`.
+
 # HelloWorld Application
 
 Create the main application file `src/index.ts` with some code.
