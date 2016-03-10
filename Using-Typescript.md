@@ -1,5 +1,3 @@
-# Installing TypeScript
-
 Install the required packages.
 
 ```
@@ -7,18 +5,21 @@ npm install -g typescript@next typings
 npm install --save-dev typescript@next typings
 ```
 
-Create a new directory called `build`. Run `tsc --init` and `typings init` to create the required configuration files. Open `tsconfig.json` and make changes as shown below.
+Create a new directory called `build` and add it to the `.gitignore` file.
+
+Run `tsc --init` which initializes the TypeScript project and creates a `tsconfig.json` file. Open the file and add the variables below:
 
 ```json
 {
   "compilerOptions": {
-    "target": "es6",
     "outDir": "build"
   }
 }
 ```
 
-Open `package.json` and add scripts.
+We need to install typings for each external module that we will be using. Let's add a type definition for `node` page. To do that run `typings install node --save --ambient`. Calling the `install` command will define the installed type definition into `typings.json` and the `typings` directory which we don't want to include into git so lets add it to the `.gitignore` file.
+
+The last piece is to define project scripts. Open the `package.json` and define some scripts.
 
 ```json
 {
@@ -30,36 +31,3 @@ Open `package.json` and add scripts.
   }
 }
 ```
-
-Add `typings` and `build` directories to the `.gitignore` file.
-
-To add a node type definition run `typings install node --save --ambient`.
-
-# HelloWorld Application
-
-Create the main application file `src/index.ts` with some code.
-
-```js
-console.log('Hello World!');
-```
-
-Install dependencies.
-
-```
-npm intall --save-dev nodemon concurrently
-```
-
-Change the `package.json` file as shown below.
-
-```json
-{
-  "main": "build/index.js",
-  "scripts": {
-    "start": "node build",
-    "dev:start": "nodemon build",
-    "dev": "concurrently \"npm run tsc:watch\" \"npm run dev:start\"",
-  },
-}
-```
-
-Start developing by running `npm run dev`.
