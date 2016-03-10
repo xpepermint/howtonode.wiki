@@ -13,7 +13,11 @@ Run `tsc --init` which initializes the TypeScript project and creates a `tsconfi
 {
   "compilerOptions": {
     "outDir": "build"
-  }
+  },
+  "exclude": [
+    "typings/browser",
+    "typings/browser.d.ts"
+  ]  
 }
 ```
 
