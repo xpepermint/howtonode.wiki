@@ -17,7 +17,7 @@ Run `tsc --init` which initializes the TypeScript project and creates a `tsconfi
 }
 ```
 
-We need to install typings for each external module that we will be using. Let's add a type definition for `node` page. To do that run `typings install node --save --ambient`. Calling the `install` command will define the installed type definition into `typings.json` and the `typings` directory which we don't want to include into git so lets add it to the `.gitignore` file.
+We need to install typings for each external module that we will be using. Let's add a type definition for `node`. To do that run `typings install node --save --ambient`. Calling the `install` command will define the installed type definition into `typings.json` and the `typings` directory which we don't want to include into git so lets add it to the `.gitignore` file.
 
 The last piece is to define project scripts. Open the `package.json` and define some scripts.
 
