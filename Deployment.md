@@ -39,9 +39,9 @@ Create a configuration file `ecosystem.json` inside your project’s root folder
   "deploy": {
     "production" : {
       "user": "root",
-      "host": "apzetratest",
+      "host": "myhostname",
       "ref": "origin/master",
-      "repo": "git@bitbucket.org:xpepermint/pm2app.git",
+      "repo": "git@bitbucket.org:me/pm2app.git",
       "path": "/var/www/pm2app",
       "max_memory_restart": "200M",
       "post-deploy": "pm2 startOrRestart ecosystem.json --env production -i 2"
